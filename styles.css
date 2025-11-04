@@ -29,3 +29,14 @@ body {
 .cart-item button {
   margin-left: 10px;
 }
+
+li {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+
+#quantityAdj {
+  width: 30px;
+}

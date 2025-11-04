@@ -3,6 +3,7 @@ const productPriceInput = document.getElementById("product-price");
 const addProductButton = document.getElementById("add-product");
 const cart = document.getElementById("cart");
 const totalPriceSpan = document.getElementById("total-price");
+let quantityAdj = document.getElementById("quantityAdj");
 
 let totalPrice = 0;
 
@@ -11,14 +12,6 @@ function updateTotalPrice(productprice) {
   totalPrice += parseFloat(productprice);
 
   totalPriceSpan.textContent = totalPrice.toFixed(2);
-}
-
-// Function to remove an item
-function removeItem(event) {
-  const item = event.target.closest("li");
-  const price = parseFloat(item.dataset.price);
-  updateTotalPrice(-price);
-  item.remove();
 }
 
 addProductButton.addEventListener("click", () => {
@@ -37,8 +30,10 @@ addProductButton.addEventListener("click", () => {
     return;
   }
 
+  //Creating cart item and setting the innerHTML
+
   let productItem = document.createElement("li");
-  productItem.innerHTML = `${productText} - $${productprice} <button class="remove">Remove</button>`;
+  productItem.innerHTML = `${productText} - $${productprice}<p class="quantity">Qty:<input type="number" id="quantityAdj"></p> <button class="remove">Remove</button>`;
 
   //Store price as a custom data attribute
 
@@ -47,13 +42,15 @@ addProductButton.addEventListener("click", () => {
   // // Add item to cart
   cart.appendChild(productItem);
 
-
-//Update total
+  //Update total
   updateTotalPrice(productprice);
 
+  //Clears Input fields
   productNameInput.value = "";
   productPriceInput.value = "";
 });
+
+//Removing items from cart and subtracting price from total
 
 cart.addEventListener("click", (event) => {
   if (event.target.classList.contains("remove")) {
