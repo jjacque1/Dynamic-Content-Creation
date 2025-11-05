@@ -18,7 +18,7 @@ addProductButton.addEventListener("click", () => {
   if (
     productText === "" || // Check if product name is empty
     productprice === "" || // Check if price is empty
-    !isFinite(productprice) || // Check if price is a finite number
+    !isFinite(productprice) || // Check if price is a finite number (A finite number refers to a numerical value that is countable and has a definite end)
     isNaN(productprice) // Check if price is not a number (invalid)
   ) {
     alert("Please fill out all fields!"); // Show an alert if validation fails
@@ -75,6 +75,8 @@ function calcTotalPrice() {
 
   // Display total price in the <span> element (rounded to 2 decimal places)
   totalPriceSpan.textContent = sum.toFixed(2);
+
+  // calcTotalPrice(); => calling the calcTotalPrice() makes the total static when item is removed so!
 }
 
 // ------------------ REMOVE ITEM FROM CART ------------------
@@ -87,6 +89,6 @@ cart.addEventListener("click", (event) => {
     itemToRemove.remove();
 
     // Recalculate total price after removal
-    calcTotalPrice();
+    calcTotalPrice(); //=> calling the calTotalPrice() here ensures that the total price updates when item is removed.
   }
 });
