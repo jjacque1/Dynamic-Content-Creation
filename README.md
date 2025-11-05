@@ -22,10 +22,10 @@ I created a container in my html to append to. In my app.js, i used the createEl
 
 First: I Initialize total price variable, 
 Second: I created a Function to calculate and update total price in the cart
-Third: I Store the product price as a custom data attribute on the <li>, then I Get price from the data attribute
+Third: I Store the product price as a custom data attribute on the li, then I Get price from the data attribute
 Forth: I Get quantity value from input
 Fifth: Add product of price * quantity to total
-Sixth: Display total price in the <span> element (rounded to 2 decimal places)
+Sixth: Display total price in the span element (rounded to 2 decimal places)
 Seventh: I called the function that calculated total at the very end inside the code block that removes items. This Recalculate total price after removal of an item
 
 
